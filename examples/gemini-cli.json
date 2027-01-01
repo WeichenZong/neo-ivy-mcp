@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "neo-ivy": {
+      "httpUrl": "https://system.neoivyedu.com/api/mcp"
+    }
+  }
+}

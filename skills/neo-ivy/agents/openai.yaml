@@ -1,0 +1,12 @@
+interface:
+  display_name: "Néo-Ivy Education"
+  short_description: "Check school access, schedules and requested changes"
+  default_prompt: "Use $neo-ivy to check my available school tools and show my next class in Montréal time without changing anything."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "neo-ivy"
+      description: "Néo-Ivy Education school portal"
+      transport: "streamable_http"
+      url: "https://system.neoivyedu.com/api/mcp"
