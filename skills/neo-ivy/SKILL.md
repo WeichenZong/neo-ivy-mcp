@@ -1,6 +1,6 @@
 ---
 name: neo-ivy
-description: "Use the Néo-Ivy Education school account for schedules, lesson requests, reminder times or other currently authorized school tasks, including spoken requests in Chinese, English, French or Spanish. Applies specifically to Néo-Ivy school records."
+description: "Use the Néo-Ivy Education school account for live whiteboard drawings, function plots, schedules, lesson requests, reminder times or other currently authorized school tasks, including spoken requests in Chinese, English, French or Spanish. Applies specifically to Néo-Ivy school records."
 ---
 
 # Néo-Ivy Education
@@ -17,6 +17,15 @@ For a new connection or changed account, check `school_overview` and `school_cap
 - Resolve names against permitted matches. If a voice transcript is uncertain, two people match, or a parent has several linked children, ask which person the request concerns when the distinction matters. Offer only minimal authorized disambiguation. Respect a request covering all linked children.
 - Use the school clock in Montréal. Check the exact local date and time, including the year. Clarify ambiguous dates and time zones, missing required inputs, and whether a change affects one lesson or a series. For amounts, confirm the exact currency, decimal amount and whether it is an hourly rate or a total. Never infer missing values or substitute zero.
 - For schedules, use `school_schedule` if available and report the requested range. `school_upcoming` calculates a possible reminder time and can return a private iCalendar event. After checking the date and obtaining consent, offer a local .ics file if the host cannot create reminders. Calendar copies do not follow later timetable changes. A calculation creates no notification. If the user explicitly wants a reminder, obtain consent to use an available reminder service, use a generic title, and verify creation. If the time has passed, ask for another time.
+
+## Live classroom drawing
+
+Only follow this section when the current tool list includes the matching whiteboard tools. Work only on an explicit request by the presenter. The presenter must be sharing their own whiteboard and have enabled AI drawing on it. The tools cannot see existing ink, screenshots or attachments. Ask about placement if it matters.
+
+1. Call school_whiteboard_status before each command. If unavailable, ask the presenter to check the current board and the AI switch. Use the fresh board ID once and never supply lesson IDs, student IDs or tab IDs.
+2. For “plot sine and cosine together”, call school_whiteboard_plot with functions [{"expression":"sin(x)","color":"#1251cc"},{"expression":"cos(x)","color":"#b12b36","dashed":true}] and grid true. Use radians. Input is a mathematical expression of x without the left hand side. Default x bounds are ±2π. Use explicit bounds for other ranges. Keep up to four comparable functions in the same call.
+3. Use school_whiteboard_draw for shapes, dashed lines, grids, paths, labels or a cubic curve. Use viewport coordinates from the schema. The two control points are c1 and c2. To revise the last curve, request adjustCurve on its own. To restyle the presenter's own latest text, request styleLastText separately. Clarify ambiguous dictated formulas or edits first.
+4. Treat only applied as delivery to the presenter. If unconfirmed, ask the presenter to check the board. Do not automatically retry or clear prior work. The presenter can undo the whole drawing locally.
 
 ## Act and report
 
