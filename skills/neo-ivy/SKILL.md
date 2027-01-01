@@ -20,11 +20,11 @@ For a new connection or changed account, check `school_overview` and `school_cap
 
 ## Live classroom drawing
 
-Only follow this section when the current tool list includes the matching whiteboard tools. Work only on an explicit request by the presenter. The presenter must be sharing their own whiteboard and have enabled AI drawing on it. Drawing tools cannot see existing ink, screenshots or attachments. Ask about placement if it matters.
+Only follow this section on an explicit request from the current account holder when the matching whiteboard tools are listed. Use their own connection. A presenter enables AI on their own whiteboard. A student can add class-visible shapes, text and plots only while the teacher presents a whiteboard and allows student annotations and the student enables Annotate → AI for this presentation. Never ask for the teacher’s login or another person’s assistant account. Drawing tools cannot see existing ink, screenshots or attachments. Ask about placement if it matters.
 
-1. Call school_whiteboard_status before each command. If unavailable, ask the presenter to check the current board and the AI switch. Use the fresh board ID once and never supply lesson IDs, student IDs or tab IDs.
+1. Call school_whiteboard_status before each command. If unavailable, ask the user to check the current board, permission to annotate and the AI switch. Use the fresh board ID once and never supply lesson IDs, student IDs or tab IDs.
 2. For “plot sine and cosine together”, call school_whiteboard_plot with functions [{"expression":"sin(x)","color":"#1251cc"},{"expression":"cos(x)","color":"#b12b36","dashed":true}] and grid true. Use radians. Input is a mathematical expression of x without the left hand side. Default x bounds are ±2π. Use explicit bounds for other ranges. Keep up to four comparable functions in the same call.
-3. Use school_whiteboard_draw for shapes, dashed lines, grids, paths, labels or a cubic curve. Use viewport coordinates from the schema. The two control points are c1 and c2. To revise the last curve, request adjustCurve on its own. To restyle the presenter's own latest text, request styleLastText separately. Clarify ambiguous dictated formulas or edits first.
+3. Use school_whiteboard_draw for shapes, dashed lines, grids, paths, labels or a cubic curve. Use viewport coordinates from the schema. The two control points are c1 and c2. Students may only add new marks. For presenters only, use adjustCurve or styleLastText separately when listed in the schema. Clarify ambiguous dictated formulas or edits first.
 4. Treat only applied as delivery to the presenter. If unconfirmed, ask the presenter to check the board. Do not automatically retry or clear prior work. The presenter can undo the whole drawing locally.
 
 ## Transcribe selected handwritten math
@@ -37,6 +37,8 @@ Only proceed at the presenter's explicit request when both selection and formula
 4. The presenter has 45 seconds to approve the rendered preview locally. Only applied confirms replacement. On cancellation, timeout or an uncertain result, stop and ask the presenter to check the board. Never resubmit automatically.
 
 ## Act and report
+
+For students, use school_bookable to find eligible existing lessons and school_request for booking or cancellation. For a new class, check school_catalog and use school_propose after resolving the date, Montréal start time, duration and course. Check school_requests for pending requests. Only use tools listed for this grant. A request still needs school review. Teachers can check their own schedule and reminders. Attendance requires individual school-site confirmation.
 
 For a pending request, use `school_operation_status` with its ID when available. Never assume a pending or unknown result succeeded.
 
